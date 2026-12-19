@@ -32,6 +32,25 @@
 - [koneu/w3proj-studio](https://github.com/koneu/w3proj-studio) — Git 友好的地图工程编辑器
 - [GodMephisto/wc3ctl](https://github.com/GodMephisto/wc3ctl) — 字节保真的地图工具/MCP
 
+## 自带工具：1.27a 经典版命令行工具
+
+本仓库附带 `tools/` 下两个 Python 工具（Python 3.9+，需要一份 x64 UNICODE 的 `StormLib.dll`，通过 `STORMLIB_DLL` 环境变量指定或在常见位置查找），可在没有 Reforged 数据的环境里直接改 1.27a 地图：
+
+- `tools/w3legacy.py` — 地图信息 `info`、结构校验 `validate`、地图名/作者/说明 `w3i-set`、文本串 `wts-list`/`wts-set`、对象表 `w3o-list`/`w3o-get`/`w3o-set`、放置单位/装饰物 `doo-list`、MPQ 条目 `cat`/`replace`/`extract`、`selftest`。
+- `tools/w3mpq.py` — StormLib MPQ 桥：`list` / `extract` / `cat` / `replace` / `remove` / `compact` / `build` / `info` / `selftest`。
+
+自检（不需要游戏）：
+
+```powershell
+$env:STORMLIB_DLL = "D:\path\to\StormLib.dll"
+python tools\w3legacy.py selftest
+python tools\w3mpq.py selftest
+python tools\w3legacy.py info mycopy.w3x
+python tools\w3legacy.py validate mycopy.w3x
+```
+
+详细命令、支持范围与限制见 [references/legacy-toolkit.md](references/legacy-toolkit.md)。**请只在副本上操作，改完进游戏/编辑器实测。**
+
 ### 版本兼容性实测（2026-12-20，wc3-mcp 1.17.0）
 
 - 环境：Windows 11，仅有 **Warcraft III 1.27a**（安装目录无 `.build.info`，数据为 MPQ 而非 CASC），测试地图为 1.27a/YDWE 图（`war3map.w3i` 版本 25，`editor_version 6052`），全程只操作副本。
@@ -51,7 +70,12 @@ war3-map-modding/
 ├─ README.md             # 本文件
 ├─ LICENSE               # MIT
 ├─ CONTRIBUTING.md       # 贡献方式
-└─ .github/ISSUE_TEMPLATE/  # 问题反馈模板
+├─ .github/ISSUE_TEMPLATE/  # 问题反馈模板
+├─ references/
+│  └─ legacy-toolkit.md  # 1.27a 工具 w3legacy / w3mpq 的命令与限制
+└─ tools/
+   ├─ w3legacy.py        # 1.27a 地图格式工具（w3i/wts/w3o/doo/w3e）
+   └─ w3mpq.py           # StormLib MPQ 桥
 ```
 
 ## 贡献

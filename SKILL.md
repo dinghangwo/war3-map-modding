@@ -9,6 +9,15 @@ description: 魔兽争霸3 地图改造与制图工作法——认图、解包 w
 
 > 配套工具：若环境里有 MCP 地图工具（如 [wc3-mcp](https://github.com/BenqsXd/wc3-mcp)、[wc3-forge](https://github.com/StephenSHorton/wc3-forge)、[w3proj-studio](https://github.com/koneu/w3proj-studio)、[wc3ctl](https://github.com/GodMephisto/wc3ctl)），可用它们做打开、读取、校验、保存；本技能负责工作法与判据。没有 MCP 工具时，按下面的编辑器/命令行路径操作。注意：wc3-mcp 1.17.0 需要 Reforged 3.x 的 `.build.info`/CASC 游戏数据；在仅有 1.27a 的环境里只有 `map_open`/`info_get`/`map_file_read`/`strings_get`/`map_snapshot` 等地图文件层工具可用，`triggers_tree`/`objdata_*`/`placed_*`/`terrain_*`/`map_validate`/`map_save` 会报 `no_install`，`info_edit` 对 v25 w3i 为只读（实测见 README）。
 
+## 自带命令行工具（1.27a 经典版）
+
+仓库的 `tools/` 附带了可直接跑的 Python 工具（需 Python 3.9+ 与 x64 UNICODE 版 `StormLib.dll`，用 `STORMLIB_DLL` 环境变量指定）：
+
+- `tools/w3legacy.py`：`info`（一眼看完 w3i/w3e/wts/脚本/对象表/放置单位数）、`validate`（结构校验）、`w3i-set`（改地图名/作者/说明）、`wts-list` / `wts-set`（文本串）、`w3o-list` / `w3o-get` / `w3o-set`（w3u/w3t/w3b/w3d/w3q/w3a/w3h 对象表）、`doo-list [--units|--doodads]`（放置单位与装饰物只读）、`cat` / `replace` / `extract`、`selftest`。
+- `tools/w3mpq.py`：StormLib MPQ 桥（`list` / `extract` / `cat` / `replace` / `remove` / `compact` / `build` / `info` / `selftest`）。
+
+先跑自检，再对**副本**用 `info` / `validate` 确认基线，改完务必进游戏或编辑器实测。完整的命令、支持范围与已知限制见 [references/legacy-toolkit.md](references/legacy-toolkit.md)。
+
 ## 资料库（自备，不随本仓库分发）
 
 本仓库只发布工作方法，不打包第三方教程、电子书或镜像。若你本地已有资料库，可按这些类别查阅：
