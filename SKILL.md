@@ -7,7 +7,7 @@ description: 魔兽争霸3 地图改造与制图工作法——认图、解包 w
 
 改图的活，先认图、再解包、后动刀；动刀前备份，动刀后实测。本技能是工作法，不含教程原文；细节以手头的文档、工具帮助和实测为准，别凭记忆编。
 
-> 配套工具：若环境里有 MCP 地图工具（如 [wc3-mcp](https://github.com/BenqsXd/wc3-mcp)、[wc3-forge](https://github.com/StephenSHorton/wc3-forge)、[w3proj-studio](https://github.com/koneu/w3proj-studio)、[wc3ctl](https://github.com/GodMephisto/wc3ctl)），可用它们做打开、读取、校验、保存；本技能负责工作法与判据。没有 MCP 工具时，按下面的编辑器/命令行路径操作。
+> 配套工具：若环境里有 MCP 地图工具（如 [wc3-mcp](https://github.com/BenqsXd/wc3-mcp)、[wc3-forge](https://github.com/StephenSHorton/wc3-forge)、[w3proj-studio](https://github.com/koneu/w3proj-studio)、[wc3ctl](https://github.com/GodMephisto/wc3ctl)），可用它们做打开、读取、校验、保存；本技能负责工作法与判据。没有 MCP 工具时，按下面的编辑器/命令行路径操作。注意：wc3-mcp 1.17.0 需要 Reforged 3.x 的 `.build.info`/CASC 游戏数据；在仅有 1.27a 的环境里只有 `map_open`/`info_get`/`map_file_read`/`strings_get`/`map_snapshot` 等地图文件层工具可用，`triggers_tree`/`objdata_*`/`placed_*`/`terrain_*`/`map_validate`/`map_save` 会报 `no_install`，`info_edit` 对 v25 w3i 为只读（实测见 README）。
 
 ## 资料库（自备，不随本仓库分发）
 
